@@ -1,0 +1,130 @@
+html, body { background:#060b12; color:#f3f8fc; margin:0 }
+* { box-sizing:border-box }
+:root { --ice:#78e3ff; --line:#253440; --muted:#aec0ce; scroll-behavior:smooth }
+body { font:16px/1.5 "Helvetica Neue",Arial,sans-serif }
+a { color:inherit; text-decoration:none }
+a:hover, a:focus-visible, em, small { color:var(--ice) }
+a:focus-visible { outline:2px solid var(--ice); outline-offset:3px }
+header { position:fixed; z-index:5; inset:0 0 auto; background:#060b12f5; border-bottom:1px solid var(--line) }
+nav, footer, .story, #oversikt { width:min(88%,1320px); margin:auto }
+nav, footer, .brand, .actions { display:flex; align-items:center; gap:clamp(16px,3vw,48px); font-weight:500; font-size:15px }
+nav { height:76px }
+.brand { margin-right:auto; gap:14px; color:var(--muted) }
+.brand img { width:125px }
+nav a:last-child { color:var(--ice) }
+.story { display:grid; grid-template-columns:48% 52%; position:relative }
+.visual { position:sticky; top:0; height:100svh; grid-area:1/2/4/3; display:grid; place-items:center; align-self:start; pointer-events:none; padding-top:65px }
+.visual > * { grid-area:1/1; width:min(46vw,76svh,690px); aspect-ratio:1 }
+canvas { height:auto; filter:drop-shadow(0 0 6px #38dafea6) drop-shadow(0 0 42px #009dea66) }
+.visual svg { fill:none; stroke:#506573; stroke-width:1.6; transform:rotate(-90deg) }
+.orbit { stroke:var(--ice); stroke-width:.3 }
+.story section { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:108px 0 48px; grid-column:1 }
+small { font:12px/1.5 Menlo,monospace; text-transform:uppercase; letter-spacing:.14em }
+small:before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:12px; background:currentColor; box-shadow:0 0 12px currentColor }
+h1,h2,h3 { margin:24px 0 0; line-height:.97; letter-spacing:-.058em; font-weight:600 }
+h1 { font-size:clamp(68px,8.7vw,132px) }
+em { font-style:normal }
+h2 { font-size:clamp(44px,5vw,78px) }
+p { color:var(--muted); font-size:clamp(17px,1.36vw,21px); max-width:46ch; margin:24px 0 0; text-wrap:pretty }
+.actions { margin-top:36px; flex-wrap:wrap }
+.button { background:var(--ice); color:#06121b; padding:16px 25px; border-radius:99px; font-weight:bold }
+.button:hover,.button:focus-visible { color:#06121b; background:#d1f6ff }
+.links { margin-top:28px; max-width:510px }
+.links a { display:flex; align-items:center; gap:12px; padding:15px 0; border-top:1px solid var(--line); font-size:20px }
+.links a:after,h3:after { content:"↗"; color:var(--ice); margin-left:auto; float:right }
+.links span { color:var(--muted); font-size:14px }
+#oversikt { padding:110px 0 80px }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:42px }
+.card { background:#101923; border:1px solid var(--line); border-radius:28px; padding:clamp(22px,3vw,44px); transition:border-color .2s }
+.card p { font-size:17px; margin:12px 0 0 }
+h3 { font-size:clamp(24px,2.1vw,36px); letter-spacing:-.035em }
+.art { height:200px; display:flex; align-items:center; justify-content:center; position:relative; color:var(--ice) }
+.art i { position:absolute; border:1px solid; transition:transform .65s cubic-bezier(.16,1,.3,1), background .4s }
+.dates i, .stack i { width:132px; height:102px; border-radius:14px; background:#122737; transform:rotate(-8deg) }
+.dates i:first-child { transform:translate(-15px,-8px) rotate(-17deg) }
+.dates i:last-child { transform:translate(15px,8px); background:linear-gradient(var(--ice) 22%,transparent 22%),radial-gradient(var(--ice) 2px,#122737 3px) center/22px 22px }
+.wave { gap:10px }
+.wave i { position:static; width:9px; border-radius:10px; height:32px; background:currentColor }
+.wave i:nth-child(even) { height:74px }
+.wave i:nth-child(3), .wave i:nth-child(5) { height:108px }
+.stack i { width:112px; height:112px; transform:scaleY(.55) rotate(45deg) }
+.stack i:first-child { top:70px }
+.stack i:last-child { top:18px; background:#32677b }
+.signal i { width:150px; height:150px; border-radius:50% }
+.signal i:nth-child(2) { width:94px; height:94px }
+.signal i:last-child { width:36px; height:36px; background:currentColor; box-shadow:0 0 40px }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card:hover { border-color:var(--ice) }
+  .card:hover .dates i:first-child { transform:translateX(-48px) rotate(-25deg) }
+  .card:hover .dates i:last-child { transform:translateX(48px) rotate(20deg) }
+  .card:hover .wave i { transform:scaleY(1.7) }
+  .card:hover .wave i:nth-child(odd) { transform:scaleY(.45) }
+  .card:hover .stack i:first-child { transform:translateY(25px) scaleY(.55) rotate(135deg) }
+  .card:hover .stack i:last-child { transform:translateY(-25px) scaleY(.55) rotate(135deg); background:currentColor }
+  .card:hover .signal i:first-child { transform:scale(1.28) }
+  .card:hover .signal i:nth-child(2) { transform:scale(.7) }
+}
+footer { flex-wrap:wrap; padding:40px 0; border-top:1px solid var(--line); color:var(--muted) }
+footer a:first-child { margin-right:auto }
+@media(max-width:850px) {
+  nav { height:60px; font-size:13px; gap:14px }
+  .brand { font-size:0; gap:0 }
+  .brand img { width:86px }
+  .story { grid-template-columns:100% }
+  .visual { height:39svh; padding-top:60px; background:#060b12; z-index:1; grid-area:1/1/4/2 }
+  .visual > * { width:min(75vw,calc(39svh - 60px)) }
+  .story section { padding:40svh 0 32px; justify-content:flex-start }
+  h1 { font-size:clamp(54px,13vw,78px); margin-top:14px }
+  h2 { font-size:40px; margin-top:14px }
+  small { font-size:10px }
+  p { margin-top:16px; font-size:16px }
+  .actions { margin-top:22px; gap:16px; font-size:14px }
+  .button { padding:14px 18px }
+  .links { margin-top:18px }
+  .links a { font-size:16px; padding:12px 0; gap:8px }
+  .links span { font-size:12px }
+  .cards { grid-template-columns:1fr }
+  #oversikt { padding-top:86px }
+}
+@media(max-width:420px) {
+  nav { width:94%; gap:10px; font-size:12px }
+  .brand img { width:70px }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto }
+  .art i,.card { transition:none }
+}
+canvas:not(.ready) { background:url(owasp.svg) no-repeat 0 center / 332.5% auto; clip-path:circle(49%) }
+.switch { align-self:flex-start; margin-top:12px; color:var(--muted); font-size:14px; text-decoration:underline; text-underline-offset:4px }
+.city { display:inline-block; position:relative }
+.city i, .city::before, .city::after {
+  position:absolute; inset:0 auto auto 0; opacity:0; pointer-events:none; font-style:inherit;
+}
+/* Extend the paint box around dotted glyphs, including descenders. */
+.city i, .city::before { width:max-content; white-space:nowrap; padding:.2em; margin:-.2em }
+.city::after { width:max-content; white-space:nowrap }
+.city::before, .city::after { content:attr(data-preview) }
+.city i, .city::before {
+  color:transparent;
+  background:radial-gradient(circle,var(--ice) 1px,transparent 1.65px) 0 0/3.5px 3.5px;
+  background-clip:text;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .city:hover span { animation:home-solid 2.8s ease-in-out }
+  .city:hover i { animation:home-dots 2.8s ease-in-out }
+  .city:hover::before { animation:away-dots 2.8s ease-in-out }
+  .city:hover::after { animation:away-solid 2.8s ease-in-out }
+}
+@keyframes home-solid { 0%,100% {opacity:1} 16%,84% {opacity:0} }
+@keyframes home-dots { 0%,34%,66%,100% {opacity:0} 16%,84% {opacity:1} }
+@keyframes away-dots { 0%,16%,46%,54%,84%,100% {opacity:0} 32%,68% {opacity:1} }
+@keyframes away-solid { 0%,32%,68%,100% {opacity:0} 46%,54% {opacity:1} }
+.preposition { display:inline-grid }
+.preposition > * { grid-area:1/1; text-align:left }
+.preposition i { opacity:0; font-style:normal }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  h1:has(.city:hover) .preposition span { animation:original-preposition 2.8s ease-in-out }
+  h1:has(.city:hover) .preposition i { animation:alternate-preposition 2.8s ease-in-out }
+}
+@keyframes original-preposition { 0%,16%,84%,100% { opacity:1 } 32%,68% { opacity:0 } }
+@keyframes alternate-preposition { 0%,16%,84%,100% { opacity:0 } 32%,68% { opacity:1 } }

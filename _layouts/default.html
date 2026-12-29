@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP Sweden · {% if page.city == 'Stockholm' %}Stockholm{% else %}Gothenburg{% endif %}, meetings and guides</title>
+  <meta name="description" content="Meet your local OWASP chapter, propose a talk and explore the OWASP Top 10, Cheat Sheets and security guides.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/flight.js"></script>
+</head>
+<body id="start">
+  <header>
+    <nav>
+      <a class="brand" href="#start"><img src="assets/owasp.svg" alt="OWASP"> Sweden</a>
+      <a href="#resurser">Resources</a>
+      <a href="#styrelse">{% if page.city == 'Stockholm' %}Contact{% else %}Chapter leads{% endif %}</a>
+      <a href="#oversikt">Get involved ↓</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    <a href="#start">owasp.se ↑</a>
+    {% if page.city == 'Stockholm' %}<a href='./'>OWASP Gothenburg</a>{% else %}<a href='stockholm.html'>OWASP Stockholm</a>{% endif %}
+    <a href="https://owasp.org/chapters">All chapters ↗</a>
+    <a href="https://owasp.org/">OWASP Foundation ↗</a>
+  </footer>
+</body>
+</html>

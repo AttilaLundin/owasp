@@ -1,0 +1,19 @@
+<fieldset class="chapter-picker">
+  <legend class="sr-only">Choose a local chapter</legend>
+  <input class="chapter-radio" type="radio" name="chapter" id="chapter-gothenburg" checked>
+  <input class="chapter-radio" type="radio" name="chapter" id="chapter-stockholm">
+  <div class="chapter-switch">
+    <span class="chapter-thumb" aria-hidden="true"></span>
+    <label for="chapter-gothenburg">Gothenburg</label>
+    <label for="chapter-stockholm">Stockholm</label>
+  </div>
+  <div class="chapter-panels">
+    <div class="chapter-panel gothenburg-panel">
+      {% capture gothenburg_content %}{% include chapters/gothenburg.md %}{% endcapture %}{{ gothenburg_content | markdownify }}
+    </div>
+    <div class="chapter-panel stockholm-panel">
+      {% capture stockholm_content %}{% include chapters/stockholm.md %}{% endcapture %}{{ stockholm_content | markdownify }}
+    </div>
+  </div>
+  <a class="all-chapters" href="https://owasp.org/chapters/">All chapters — Find your local community</a>
+</fieldset>

@@ -1,0 +1,14 @@
+# Jekyll and Bundler
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/bundle/
+
+# Local tools and macOS metadata
+.agents/
+.codex/
+.DS_Store
+.env
+.env.local
